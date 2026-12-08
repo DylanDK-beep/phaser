@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "vehicle-servicing",
+    "title": "Vehicle Servicing",
+    "icon": "gauge",
+    "short": "Minor and major vehicle services to help keep your vehicle running safely and efficiently.",
+    "description": "Regular servicing helps keep your vehicle reliable and running efficiently. We carry out minor and major vehicle services, attending to routine maintenance items and checking for wear so that you know what your vehicle needs.",
+    "points": ["Minor and major services", "Routine maintenance items", "Checks for wear and developing problems", "Clear feedback on what we find"]
+  },
+  {
+    "slug": "suspension-repairs",
+    "title": "Suspension Repairs & Replacements",
+    "icon": "suspension",
+    "short": "Inspection, repair and replacement of worn suspension components.",
+    "description": "Worn suspension can affect ride comfort, handling and braking. We inspect your suspension and repair or replace worn components so your vehicle handles the way it should.",
+    "points": ["Suspension inspection", "Repair of suspension faults", "Replacement of worn components", "Advice on what needs attention now"]
+  },
+  {
+    "slug": "advanced-diagnostics",
+    "title": "Advanced Diagnostics & Fault Finding",
+    "icon": "scan",
+    "short": "Systematic fault finding to trace warning lights, faults and drivability problems.",
+    "description": "Warning light on, or something just doesn't feel right? We use a systematic diagnostic and fault-finding approach to trace the cause of the problem, so repairs are based on what is actually wrong.",
+    "points": ["Warning light investigation", "Electronic and mechanical fault finding", "Tracing intermittent problems", "Explanation of findings before repairs"]
+  },
+  {
+    "slug": "clutch-kit-replacements",
+    "title": "Clutch Kit Replacements",
+    "icon": "clutch",
+    "short": "Clutch kit replacements for slipping, juddering or worn clutches.",
+    "description": "A slipping, juddering or heavy clutch is a sign of wear. We assess the clutch and carry out clutch kit replacements to restore smooth, dependable gear changes.",
+    "points": ["Clutch assessment", "Clutch kit replacement", "Advice on related components", "Clear feedback on the work done"]
+  },
+  {
+    "slug": "general-mechanical-repairs",
+    "title": "General Mechanical Repairs & Maintenance",
+    "icon": "wrench",
+    "short": "General mechanical repairs and maintenance for everyday vehicles.",
+    "description": "From routine maintenance to general mechanical repairs, we work carefully and keep you informed so that your vehicle is back on the road safely.",
+    "points": ["General mechanical repairs", "Preventative maintenance", "Replacement of worn parts", "Honest advice on repair options"]
+  },
+  {
+    "slug": "full-vehicle-diagnostics",
+    "title": "Full Vehicle Diagnostics",
+    "icon": "activity",
+    "short": "A complete diagnostic check of your vehicle’s systems.",
+    "description": "A full vehicle diagnostic gives you a clear picture of your vehicle’s condition. It is a good starting point when you are unsure what is wrong, before a long trip, or when buying a used vehicle.",
+    "points": ["Diagnostic scan of vehicle systems", "Review of stored fault codes", "Overall condition feedback", "Recommendations prioritised by urgency"]
+  },
+  {
+    "slug": "101-point-safety-check",
+    "title": "101-Point Safety Check",
+    "icon": "clipboard",
+    "short": "A comprehensive 101-point safety check for peace of mind.",
+    "description": "Our comprehensive 101-point safety check looks over your vehicle’s key safety-related areas so that you can drive with greater peace of mind. Ask us for the full checklist when you book.",
+    "points": ["Comprehensive 101-point inspection", "Safety-related systems checked", "Clear report of findings", "Advice on any items needing attention"]
+  }
+]

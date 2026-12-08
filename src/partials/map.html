@@ -1,0 +1,12 @@
+<div class="map-embed" data-map data-map-src="{{site.mapsEmbedUrl}}">
+  <div class="map-embed__placeholder" data-map-placeholder>
+    {{icon:pin:map-embed__pin}}
+    <p class="map-embed__address"><strong>{{site.address.street}}</strong><br>{{site.address.area}}, {{site.address.city}}</p>
+    <p class="map-embed__note">The interactive map is provided by Google. Loading it connects your browser to Google, which may set cookies and collect usage data. <a href="/cookie-policy/">Cookie Policy</a></p>
+    <div class="btn-row btn-row--center">
+      <button type="button" class="btn btn--primary btn--sm" data-map-load>{{icon:eye}} Load Google Map</button>
+      <a class="btn btn--ghost btn--sm" href="{{site.mapsDirectionsUrl}}" target="_blank" rel="noopener noreferrer">{{icon:navigation}} Get directions<span class="visually-hidden"> (opens Google Maps in a new tab)</span></a>
+    </div>
+    <label class="check check--small"><input type="checkbox" data-map-remember> <span>Remember my choice on this device</span></label>
+  </div>
+</div>

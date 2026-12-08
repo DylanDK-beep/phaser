@@ -1,0 +1,60 @@
+<footer class="site-footer">
+  <div class="site-footer__band">
+    <div class="container site-footer__band-inner">
+      <p class="site-footer__band-text">Your vehicle deserves the best care.</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="/book/#booking-form">{{icon:calendar}} Book a Service</a>
+        <a class="btn btn--outline-light" href="{{site.phoneHref}}">{{icon:phone}} Call {{site.phoneDisplay}}</a>
+      </div>
+    </div>
+  </div>
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="/" class="site-footer__logo" aria-label="PHASER AUTO SERVICES — home">
+        <picture>
+          <source type="image/webp" srcset="/assets/img/logo/phaser-logo-480.webp">
+          <img src="/assets/img/logo/phaser-logo-480.png" width="480" height="283" alt="PHASER AUTO SERVICES" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <p class="site-footer__values">Professional Service <span aria-hidden="true">|</span> Honest Advice <span aria-hidden="true">|</span> Quality Workmanship</p>
+      <p class="muted">Vehicle servicing, mechanical repairs and diagnostics in Sasolburg, South Africa.</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Footer: site">
+      <h2 class="site-footer__heading">Explore</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/book/#booking-form">Book a Service</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer__col" aria-label="Footer: services">
+      <h2 class="site-footer__heading">Services</h2>
+      <ul>{{services:footer-links}}</ul>
+    </nav>
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Contact</h2>
+      <address class="site-footer__address">
+        <a href="{{site.phoneHref}}">{{icon:phone}}<span>{{site.phoneDisplay}}</span></a>
+        <a href="{{site.whatsappUrl}}" target="_blank" rel="noopener noreferrer">{{icon:whatsapp}}<span>WhatsApp us<span class="visually-hidden"> (opens WhatsApp)</span></span></a>
+        <a href="{{site.mapsDirectionsUrl}}" target="_blank" rel="noopener noreferrer">{{icon:pin}}<span>{{site.address.street}},<br>{{site.address.area}},<br>{{site.address.city}}, {{site.address.country}}<span class="visually-hidden"> (opens Google Maps directions)</span></span></a>
+      </address>
+    </div>
+  </div>
+  <div class="site-footer__legal">
+    <div class="container site-footer__legal-inner">
+      <p>&copy; {{site.year}} {{site.name}}. All rights reserved.</p>
+      <nav aria-label="Legal">
+        <ul class="site-footer__legal-links">
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms &amp; Conditions</a></li>
+          <li><a href="/popia/">POPIA Notice</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          <li><a href="/paia/">PAIA</a></li>
+          <li><a href="/cookie-policy/#preferences">Cookie &amp; map preferences</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>

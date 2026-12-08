@@ -1,0 +1,61 @@
+<!--page {
+  "title": "Car Servicing & Repair Services in Sasolburg",
+  "description": "Car servicing, suspension repairs, clutch kit replacements, advanced diagnostics, general mechanical repairs and 101-point safety checks in Sasolburg. Book online via WhatsApp.",
+  "path": "/services/",
+  "breadcrumb": "Services",
+  "priority": 0.9
+} -->
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero__media" aria-hidden="true">{{picture:blueprint|sizes=100vw|eager}}</div>
+  <div class="container">
+    <ol class="breadcrumb" aria-label="Breadcrumb">
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Services</li>
+    </ol>
+    <p class="eyebrow">Our services</p>
+    <h1 id="page-title">Vehicle repairs &amp; <span class="red">services</span> in Sasolburg</h1>
+    <p class="lead">From routine servicing to fault finding, suspension and clutch work — professional workmanship and honest advice on every job.</p>
+    <div class="btn-row page-hero__cta">
+      <a class="btn btn--primary" href="/book/#booking-form">{{icon:calendar}} Book a Service</a>
+      <a class="btn btn--ghost" href="{{site.phoneHref}}">{{icon:phone}} {{site.phoneDisplay}}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="list-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="list-title" class="visually-hidden">Service list</h2>
+      <p class="lead">Choose a service below and press <strong>Book this service</strong> — the booking form opens with that service already selected.</p>
+    </div>
+    <div class="svc-cards">
+      {{services:detail-cards}}
+      <article class="svc-card svc-card--cta reveal" aria-labelledby="unsure-title">
+        <div class="svc-card__head"><span class="svc-card__icon">{{icon:message}}</span></div>
+        <h2 class="svc-card__title" id="unsure-title">Something else?</h2>
+        <p>If your vehicle needs work that is not listed here, choose “Other” on the booking form and describe the problem, or contact us to ask.</p>
+        <div class="btn-row svc-card__cta">
+          <a class="btn btn--light btn--block" href="/book/?service=other#booking-form">{{icon:calendar}} Book a Service</a>
+          <a class="btn btn--outline-light btn--block" href="{{site.phoneHref}}">{{icon:phone}} Call {{site.phoneDisplay}}</a>
+        </div>
+      </article>
+    </div>
+    <div class="notice">
+      {{icon:info}}
+      <p>Service descriptions are a general guide. The exact work your vehicle needs — and any costs — are confirmed with you after inspection. We do not publish prices online; please contact us for a quote.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">Booking</p>
+      <h2 id="how-title">Book any service via WhatsApp</h2>
+    </div>
+    {{> booking-steps}}
+    <div class="btn-row btn-row--center booking-cta">
+      <a class="btn btn--primary btn--lg" href="/book/#booking-form">{{icon:calendar}} Book a Service</a>
+    </div>
+  </div>
+</section>

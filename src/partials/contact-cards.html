@@ -1,0 +1,36 @@
+<ul class="contact-cards">
+  <li class="contact-card reveal">
+    <span class="contact-card__icon">{{icon:phone}}</span>
+    <div>
+      <h3>Call us</h3>
+      <p><a class="big" href="{{site.phoneHref}}">{{site.phoneDisplay}}</a></p>
+      <div class="btn-row"><a class="btn btn--primary btn--sm" href="{{site.phoneHref}}">{{icon:phone}} Call now</a></div>
+    </div>
+  </li>
+  <li class="contact-card reveal">
+    <span class="contact-card__icon contact-card__icon--wa">{{icon:whatsapp}}</span>
+    <div>
+      <h3>WhatsApp</h3>
+      <p>Chat to us on {{site.phoneDisplay}}</p>
+      <div class="btn-row">
+        <a class="btn btn--whatsapp btn--sm" href="{{site.whatsappUrl}}" target="_blank" rel="noopener noreferrer">{{icon:whatsapp}} Send a message<span class="visually-hidden"> (opens WhatsApp)</span></a>
+        <a class="btn btn--ghost btn--sm" href="/book/#booking-form">{{icon:calendar}} Book a Service</a>
+      </div>
+    </div>
+  </li>
+  <li class="contact-card reveal">
+    <span class="contact-card__icon">{{icon:pin}}</span>
+    <div>
+      <h3>Workshop address</h3>
+      <address><p>{{site.address.street}},<br>{{site.address.area}},<br>{{site.address.city}}, {{site.address.country}}</p></address>
+      <div class="btn-row"><a class="btn btn--ghost btn--sm" href="{{site.mapsDirectionsUrl}}" target="_blank" rel="noopener noreferrer">{{icon:navigation}} Get directions<span class="visually-hidden"> (opens Google Maps in a new tab)</span></a></div>
+    </div>
+  </li>
+  <li class="contact-card reveal">
+    <span class="contact-card__icon">{{icon:clock}}</span>
+    <div>
+      <h3>Workshop hours</h3>
+      <p class="muted">Please call or WhatsApp us to confirm availability before visiting.</p>
+    </div>
+  </li>
+</ul>

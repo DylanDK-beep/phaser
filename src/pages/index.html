@@ -1,0 +1,164 @@
+<!--page {
+  "title": "Car Service, Repairs & Diagnostics Sasolburg | PHASER AUTO SERVICES",
+  "description": "PHASER AUTO SERVICES in Naledi Industrial Park, Sasolburg: vehicle servicing, mechanical repairs, suspension, clutch and advanced diagnostics. Book a service via WhatsApp or call 082 557 7283.",
+  "path": "/",
+  "priority": 1.0,
+  "bodyClass": "page-home"
+} -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" aria-hidden="true">
+    {{picture:hero|sizes=100vw|eager}}
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/logo/phaser-logo-480.webp 480w, /assets/img/logo/phaser-logo-960.webp 960w" sizes="(max-width: 700px) 220px, 380px">
+        <img class="hero__logo" src="/assets/img/logo/phaser-logo-480.png" width="480" height="283" alt="PHASER AUTO SERVICES logo" fetchpriority="high">
+      </picture>
+      <p class="eyebrow hero__eyebrow">Naledi Industrial Park · Sasolburg</p>
+      <h1 id="hero-title">Professional automotive care. <span class="red">Quality you can trust.</span></h1>
+      <p class="lead hero__lead">Professional vehicle servicing, mechanical repairs and advanced diagnostics in Sasolburg.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href="/book/#booking-form">{{icon:calendar}} Book a Service</a>
+        <a class="btn btn--ghost btn--lg" href="{{site.phoneHref}}">{{icon:phone}} Call Us Now<span class="visually-hidden">: {{site.phoneDisplay}}</span></a>
+        <a class="btn btn--ghost btn--lg" href="/services/">{{icon:wrench}} View Our Services</a>
+      </div>
+      <ul class="hero__values" aria-label="Our values">
+        <li>{{icon:shield}} Professional Service</li>
+        <li>{{icon:handshake}} Honest Advice</li>
+        <li>{{icon:check-circle}} Quality Workmanship</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="intro-title">
+  <div class="container split">
+    <div class="reveal">
+      <p class="eyebrow">Welcome to PHASER</p>
+      <h2 id="intro-title">Your vehicle deserves the <span class="red">best care</span></h2>
+      <p class="lead">PHASER AUTO SERVICES provides professional vehicle servicing, mechanical repairs and diagnostics from our workshop in Naledi Industrial Park, Sasolburg.</p>
+      <p>We believe in doing the job properly and being straight with you about what your vehicle needs. Whether it is a routine service, a warning light or a repair, we focus on careful work, clear explanations and getting you back on the road safely.</p>
+      <div class="stat-row">
+        <div>{{icon:shield}}<span>Professional<br>service</span></div>
+        <div>{{icon:handshake}}<span>Honest<br>advice</span></div>
+        <div>{{icon:wrench}}<span>Quality<br>workmanship</span></div>
+      </div>
+    </div>
+    <div class="media-frame reveal">
+      {{picture:blueprint|sizes=(min-width: 900px) 560px, 100vw|alt=Illustration of a vehicle wireframe with highlighted suspension and diagnostic points}}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What we do</p>
+      <h2 id="services-title">Specialising in vehicle repairs &amp; services</h2>
+      <p class="lead">Seven core services, one standard: professional work and honest advice.</p>
+    </div>
+    <ul class="svc-grid">
+      {{services:home-cards}}
+      <li class="svc-mini svc-mini--cta reveal">
+        <h3 class="svc-mini__title">Not sure what your vehicle needs?</h3>
+        <p>Tell us about the problem when you book and choose “Other”, or start with a full vehicle diagnostic.</p>
+        <div class="btn-row">
+          <a class="btn btn--light btn--sm" href="/book/#booking-form">{{icon:calendar}} Book a Service</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">Why choose us</p>
+      <h2 id="why-title">Workmanship you can <span class="red">rely on</span></h2>
+    </div>
+    <ul class="features">
+      <li class="feature reveal">
+        {{icon:check-circle}}
+        <h3>Quality workmanship</h3>
+        <p>Work carried out carefully and properly, with attention to the details that keep a vehicle safe and reliable.</p>
+      </li>
+      <li class="feature reveal">
+        {{icon:shield}}
+        <h3>Professional service</h3>
+        <p>A professional, courteous approach from the moment you book to the moment you collect your vehicle.</p>
+      </li>
+      <li class="feature reveal">
+        {{icon:eye}}
+        <h3>Attention to detail</h3>
+        <p>We look beyond the obvious symptom so that the underlying cause of a problem is properly addressed.</p>
+      </li>
+      <li class="feature reveal">
+        {{icon:handshake}}
+        <h3>Honest &amp; reliable repairs</h3>
+        <p>Straight answers about what your vehicle needs, so you can make informed decisions about repairs.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--black" aria-labelledby="work-title">
+  <div class="container split split--reverse">
+    <div class="reveal">
+      <p class="eyebrow">Professional workmanship</p>
+      <h2 id="work-title">The right tools. <span class="red">The right approach.</span></h2>
+      <p class="lead">Good repairs start with a proper diagnosis and finish with careful, tidy work.</p>
+      <ul class="checklist">
+        <li>{{icon:check}}<span>We listen to how the problem shows up before we start.</span></li>
+        <li>{{icon:check}}<span>We diagnose systematically rather than guessing.</span></li>
+        <li>{{icon:check}}<span>We explain what we find in plain language.</span></li>
+        <li>{{icon:check}}<span>We treat your vehicle with care while it is in our workshop.</span></li>
+      </ul>
+      <p><a class="link-arrow link-arrow--red" href="/about/">More about PHASER {{icon:arrow}}</a></p>
+    </div>
+    <div class="media-frame reveal">
+      {{picture:shadowboard|sizes=(min-width: 900px) 560px, 100vw|alt=Illustration of polished spanners and sockets arranged in a red and black tool board}}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">Book in minutes</p>
+      <h2 id="how-title">How WhatsApp booking works</h2>
+      <p class="lead">No account, no app download — just your details and WhatsApp.</p>
+    </div>
+    {{> booking-steps}}
+    <div class="btn-row btn-row--center booking-cta">
+      <a class="btn btn--primary btn--lg" href="/book/#booking-form">{{icon:calendar}} Book a Service</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="cta-band__media" aria-hidden="true">{{picture:streaks|sizes=100vw}}</div>
+  <div class="container cta-band__inner">
+    <div>
+      <h2 id="cta-title">Ready to book your vehicle in?</h2>
+      <p>Send us your booking request on WhatsApp, or give us a call on {{site.phoneDisplay}}.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--primary btn--lg" href="/book/#booking-form">{{icon:calendar}} Book a Service</a>
+      <a class="btn btn--whatsapp btn--lg" href="{{site.whatsappUrl}}" target="_blank" rel="noopener noreferrer">{{icon:whatsapp}} WhatsApp Us<span class="visually-hidden"> (opens WhatsApp)</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="visit-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Find us</p>
+      <h2 id="visit-title">Visit our workshop in Sasolburg</h2>
+    </div>
+    <div class="contact-grid">
+      {{> contact-cards}}
+      {{> map}}
+    </div>
+  </div>
+</section>

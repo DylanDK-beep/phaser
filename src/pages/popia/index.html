@@ -1,0 +1,52 @@
+<!--page {
+  "title": "POPIA Information & Data Protection Notice",
+  "heading": "POPIA Information &amp; Data Protection Notice",
+  "lead": "A short notice, under section 18 of the Protection of Personal Information Act, explaining what happens to the information you share with us.",
+  "description": "POPIA section 18 notice for PHASER AUTO SERVICES: what personal information we collect via WhatsApp bookings and calls, why, who receives it and your data protection rights.",
+  "path": "/popia/",
+  "breadcrumb": "POPIA Notice",
+  "priority": 0.3
+} -->
+{{> legal-hero}}
+<section class="section section--tight">
+  <div class="container">
+    <article class="prose">
+      {{> legal-review}}
+      <p class="legal-meta"><span>Effective date: <span class="placeholder">{{site.placeholders.policyDate}}</span></span></p>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Table (scroll sideways on small screens)">
+        <table>
+          <caption class="visually-hidden">Summary of how PHASER AUTO SERVICES processes personal information</caption>
+          <tbody>
+            <tr><th scope="row">Responsible party</th><td>{{site.name}}, {{site.address.street}}, {{site.address.area}}, {{site.address.city}}. Tel/WhatsApp: <a href="{{site.phoneHref}}">{{site.phoneDisplay}}</a>. Legal entity: <span class="placeholder">{{site.placeholders.legalName}}</span></td></tr>
+            <tr><th scope="row">Information Officer</th><td><span class="placeholder">{{site.placeholders.informationOfficer}}</span> — <span class="placeholder">{{site.placeholders.privacyEmail}}</span></td></tr>
+            <tr><th scope="row">Information collected</th><td>Name, contact number, optional email address, vehicle make, model, year, optional registration number, service required, preferred date and time, and any details you choose to add about your vehicle.</td></tr>
+            <tr><th scope="row">Source</th><td>Directly from you — through the WhatsApp message you choose to send, by phone, or in person.</td></tr>
+            <tr><th scope="row">Purpose</th><td>To respond to your booking request or enquiry, arrange an appointment, carry out and communicate about work on your vehicle, and keep records required by law.</td></tr>
+            <tr><th scope="row">Voluntary or mandatory?</th><td>Providing information is voluntary. Fields marked as required on the booking form are needed to process your request; without them we cannot arrange a booking through the form. You can call us instead.</td></tr>
+            <tr><th scope="row">Website storage</th><td>None. The booking form runs in your browser and does not store or transmit your details. Nothing reaches us until you press Send in WhatsApp.</td></tr>
+            <tr><th scope="row">Recipients</th><td>{{site.name}}. WhatsApp (Meta) transmits the message. Google only if you choose to load the map. Our hosting provider receives technical server logs.</td></tr>
+            <tr><th scope="row">Cross-border transfer</th><td>WhatsApp and Google may process information outside South Africa. See section 7 of our <a href="/privacy-policy/#cross-border">Privacy Policy</a>.</td></tr>
+            <tr><th scope="row">Your rights</th><td>Access, correction, deletion, objection, withdrawal of consent, and the right to complain to the Information Regulator. See section 10 of our <a href="/privacy-policy/#rights">Privacy Policy</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="principles">How we apply the POPIA conditions</h2>
+      <ul>
+        <li><strong>Accountability:</strong> {{site.name}} is responsible for complying with POPIA. <span class="placeholder">[Owner to register the Information Officer with the Information Regulator if not already done]</span></li>
+        <li><strong>Processing limitation:</strong> we collect only what we need for a booking, with your consent or for the service you request.</li>
+        <li><strong>Purpose specification:</strong> we use information only for the purposes above and keep it no longer than necessary.</li>
+        <li><strong>Further processing limitation:</strong> we do not use booking information for unrelated purposes.</li>
+        <li><strong>Information quality:</strong> please tell us if your details change so that we can update them.</li>
+        <li><strong>Openness:</strong> this notice, our <a href="/privacy-policy/">Privacy Policy</a> and our <a href="/paia/">PAIA information</a>.</li>
+        <li><strong>Security safeguards:</strong> HTTPS, no website database, security headers, and limited access to customer information.</li>
+        <li><strong>Data subject participation:</strong> you can ask to access, correct or delete your information.</li>
+      </ul>
+
+      <h2 id="complaints">Questions and complaints</h2>
+      <p>Contact us on <a href="{{site.phoneHref}}">{{site.phoneDisplay}}</a> or at <span class="placeholder">{{site.placeholders.privacyEmail}}</span>.</p>
+      {{> regulator}}
+    </article>
+  </div>
+</section>

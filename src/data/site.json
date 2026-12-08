@@ -1,0 +1,29 @@
+{
+  "name": "PHASER AUTO SERVICES",
+  "shortName": "Phaser Auto",
+  "tagline": "Professional Service | Honest Advice | Quality Workmanship",
+  "values": ["Professional Service", "Honest Advice", "Quality Workmanship"],
+  "phoneDisplay": "082\u00a0557\u00a07283",
+  "phoneE164": "+27825577283",
+  "whatsappNumber": "27825577283",
+  "whatsappEnquiryText": "Hello PHASER AUTO SERVICES! I have an enquiry about my vehicle.",
+  "address": {
+    "street": "48 F Jupiter Street",
+    "area": "Naledi Industrial Park",
+    "city": "Sasolburg",
+    "region": "Free State",
+    "country": "South Africa",
+    "countryCode": "ZA"
+  },
+  "mapsQuery": "48F Jupiter Street, Naledi Industrial Park, Sasolburg, South Africa",
+  "locale": "en_ZA",
+  "lang": "en-ZA",
+  "placeholders": {
+    "legalName": "[LEGAL ENTITY NAME — to be confirmed by the business owner]",
+    "registrationNumber": "[COMPANY / CIPC REGISTRATION NUMBER — to be confirmed, or remove if not applicable]",
+    "informationOfficer": "[INFORMATION OFFICER NAME — to be confirmed by the business owner]",
+    "privacyEmail": "[PRIVACY / INFORMATION OFFICER EMAIL ADDRESS — to be confirmed]",
+    "postalAddress": "[POSTAL ADDRESS, IF DIFFERENT — to be confirmed]",
+    "policyDate": "[EFFECTIVE DATE — to be confirmed on publication]"
+  }
+}

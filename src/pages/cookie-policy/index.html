@@ -1,0 +1,69 @@
+<!--page {
+  "title": "Cookie Policy & Preferences",
+  "heading": "Cookie Policy &amp; Preferences",
+  "lead": "This website does not use tracking cookies. Here is exactly what it does store, and how to control third-party content.",
+  "description": "Cookie Policy for PHASER AUTO SERVICES: no tracking or advertising cookies, consent-based Google Maps loading and how to change your preferences.",
+  "path": "/cookie-policy/",
+  "breadcrumb": "Cookie Policy",
+  "priority": 0.2
+} -->
+{{> legal-hero}}
+<section class="section section--tight">
+  <div class="container">
+    <article class="prose">
+      {{> legal-review}}
+      <p class="legal-meta"><span>Effective date: <span class="placeholder">{{site.placeholders.policyDate}}</span></span></p>
+
+      <h2 id="summary">In short</h2>
+      <ul>
+        <li>This website <strong>does not set any cookies of its own</strong>.</li>
+        <li>We do <strong>not</strong> use analytics, advertising, social media pixels or other tracking technologies.</li>
+        <li>Google Maps is <strong>only loaded if you choose</strong> to load it. Until then, nothing is requested from Google.</li>
+        <li>If you ask us to remember your map choice, a single setting is saved in your browser’s local storage.</li>
+      </ul>
+
+      <h2 id="what">What is stored, and why</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Table (scroll sideways on small screens)">
+        <table>
+          <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Set by</th><th scope="col">Purpose</th><th scope="col">Duration</th></tr></thead>
+          <tbody>
+            <tr><td><code>phaser:maps-consent</code></td><td>Local storage</td><td>This website</td><td>Remembers that you chose to always load Google Maps. Only created if you tick “Remember my choice” or allow maps below.</td><td>Until you withdraw it below or clear your browser data.</td></tr>
+            <tr><td>Google cookies</td><td>Third-party cookies</td><td>Google</td><td>Set by Google when the interactive map is loaded. Used by Google under its own policies.</td><td>Determined by Google.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Our hosting provider may use strictly necessary technical measures to deliver and protect the website <span class="placeholder">[owner/hosting provider to confirm whether any security cookies are set]</span>.</p>
+
+      <h2 id="preferences">Your preferences</h2>
+      <div class="pref-panel" data-pref-maps>
+        <div class="pref-row">
+          <div>
+            <h3>Strictly necessary</h3>
+            <p>The website works without any cookies. Nothing to switch off.</p>
+          </div>
+          <span class="pref-status pref-status--on">Always on</span>
+        </div>
+        <div class="pref-row">
+          <div>
+            <h3>Google Maps (third-party content)</h3>
+            <p>When allowed, the interactive map loads automatically on our Home and Contact pages. Otherwise we ask each time before loading it.</p>
+          </div>
+          <div class="btn-row">
+            <span class="pref-status" data-pref-status>Ask each time</span>
+            <button type="button" class="btn btn--primary btn--sm" data-pref-allow>Always load maps</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-pref-revoke hidden>Withdraw consent</button>
+          </div>
+        </div>
+        <p class="hint" data-pref-note role="status" aria-live="polite"></p>
+      </div>
+      <p>You can also delete stored data at any time through your browser settings.</p>
+
+      <h2 id="third-parties">Third-party services</h2>
+      <ul>
+        <li><strong>Google Maps:</strong> embedded map (only after you choose to load it) and the “Get directions” links, which open Google Maps.</li>
+        <li><strong>WhatsApp:</strong> the WhatsApp buttons open WhatsApp (app or WhatsApp Web). WhatsApp may use cookies on WhatsApp Web according to its own policies.</li>
+      </ul>
+      <p>For more about how we handle personal information, see our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+    </article>
+  </div>
+</section>

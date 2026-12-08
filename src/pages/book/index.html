@@ -1,0 +1,180 @@
+<!--page {
+  "title": "Book a Service via WhatsApp",
+  "description": "Request a vehicle service booking with PHASER AUTO SERVICES in Sasolburg. Enter your details, choose a service and preferred date and time, and send your request via WhatsApp.",
+  "path": "/book/",
+  "breadcrumb": "Book a Service",
+  "priority": 0.9
+} -->
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero__media" aria-hidden="true">{{picture:streaks|sizes=100vw|eager}}</div>
+  <div class="container">
+    <ol class="breadcrumb" aria-label="Breadcrumb">
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Book a Service</li>
+    </ol>
+    <p class="eyebrow">WhatsApp booking</p>
+    <h1 id="page-title">Book a <span class="red">service</span></h1>
+    <p class="lead">Fill in the form and your booking request opens in WhatsApp, ready to send to PHASER AUTO SERVICES on {{site.phoneDisplay}}. We will confirm availability with you.</p>
+  </div>
+</section>
+
+<section class="section section--tight" aria-label="Booking form">
+  <div class="container booking-layout">
+    <div class="form-card">
+      <h2>Booking request</h2>
+      <p class="muted">Fields marked <span class="req" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+      <noscript>
+        <div class="notice notice--red"><p>This booking form needs JavaScript to prepare your WhatsApp message. You can still book by calling <a href="{{site.phoneHref}}">{{site.phoneDisplay}}</a> or by sending us a <a href="{{site.whatsappUrl}}">WhatsApp message</a>.</p></div>
+      </noscript>
+
+      <div class="error-summary" id="booking-errors" role="alert" tabindex="-1" hidden>
+        <h2>Please check the following:</h2>
+        <ul></ul>
+      </div>
+
+      <form id="booking-form" novalidate autocomplete="on" aria-describedby="booking-privacy">
+        <p class="notice" id="service-preselected" hidden role="status"></p>
+
+        <fieldset>
+          <legend>{{icon:user}} Your details</legend>
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="fullName">Full name<span class="req" aria-hidden="true">*</span></label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="80" required aria-required="true" aria-describedby="err-fullName">
+              <p class="field-error" id="err-fullName" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Contact number<span class="req" aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 082 123 4567" required aria-required="true" aria-describedby="err-phone">
+              <p class="field-error" id="err-phone" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email address <span class="optional">(optional)</span></label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-describedby="err-email">
+              <p class="field-error" id="err-email" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{{icon:car}} Vehicle details</legend>
+          <div class="form-grid form-grid--3">
+            <div class="field">
+              <label for="make">Vehicle make<span class="req" aria-hidden="true">*</span></label>
+              <input id="make" name="make" type="text" maxlength="40" placeholder="e.g. Toyota" required aria-required="true" aria-describedby="err-make" autocapitalize="words">
+              <p class="field-error" id="err-make" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="model">Vehicle model<span class="req" aria-hidden="true">*</span></label>
+              <input id="model" name="model" type="text" maxlength="40" placeholder="e.g. Corolla" required aria-required="true" aria-describedby="err-model" autocapitalize="words">
+              <p class="field-error" id="err-model" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="year">Vehicle year<span class="req" aria-hidden="true">*</span></label>
+              <input id="year" name="year" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 2018" required aria-required="true" aria-describedby="err-year">
+              <p class="field-error" id="err-year" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="registration">Registration number <span class="optional">(optional)</span></label>
+              <input id="registration" name="registration" type="text" maxlength="12" autocapitalize="characters" spellcheck="false" placeholder="e.g. ABC 123 FS" aria-describedby="err-registration">
+              <p class="field-error" id="err-registration" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{{icon:calendar}} Booking details</legend>
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="service">Service required<span class="req" aria-hidden="true">*</span></label>
+              <select id="service" name="service" required aria-required="true" aria-describedby="err-service">
+                <option value="">Select a service…</option>
+                {{services:options}}
+              </select>
+              <p class="field-error" id="err-service" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="date">Preferred date<span class="req" aria-hidden="true">*</span></label>
+              <input id="date" name="date" type="date" required aria-required="true" aria-describedby="date-hint err-date">
+              <p class="hint" id="date-hint">Past dates cannot be selected.</p>
+              <p class="field-error" id="err-date" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="time">Preferred time<span class="req" aria-hidden="true">*</span></label>
+              <input id="time" name="time" type="time" step="900" required aria-required="true" aria-describedby="time-hint err-time">
+              <p class="hint" id="time-hint">Subject to workshop availability.</p>
+              <p class="field-error" id="err-time" aria-live="polite"></p>
+            </div>
+            <div class="field field--full">
+              <label for="message">Additional information / description of the problem <span class="optional">(optional — required for “Other”)</span></label>
+              <textarea id="message" name="message" maxlength="1000" rows="5" placeholder="e.g. Noise from the front left when going over bumps, warning light on the dashboard…" aria-describedby="message-count err-message"></textarea>
+              <p class="char-count" id="message-count" aria-live="off">0 / 1000</p>
+              <p class="field-error" id="err-message" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="consent-box" id="booking-privacy">
+          <p>{{icon:lock}} <strong>How your information is used.</strong> This website does not store or send your details. When you press the button below, WhatsApp opens with your booking request written out. Nothing is shared until <em>you</em> press Send in WhatsApp. Your details are then shared with PHASER AUTO SERVICES via WhatsApp (a service operated by WhatsApp/Meta) and are used only to handle your booking. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+          <label class="check">
+            <input id="consent" name="consent" type="checkbox" required aria-required="true" aria-describedby="err-consent">
+            <span>I agree to share these booking details with PHASER AUTO SERVICES via WhatsApp for the purpose of arranging my booking, and I have read the <a href="/privacy-policy/">Privacy Policy</a>.<span class="req" aria-hidden="true">*</span></span>
+          </label>
+          <p class="field-error" id="err-consent" aria-live="polite"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--whatsapp btn--lg btn--block">{{icon:whatsapp}} Send booking via WhatsApp</button>
+          <p class="hint">Your booking is <strong>not confirmed</strong> until PHASER AUTO SERVICES confirms the date and time with you.</p>
+        </div>
+      </form>
+
+      <div class="booking-result" id="booking-result" role="status" aria-live="polite" tabindex="-1" hidden>
+        <h3>{{icon:check-circle}} Your request is ready in WhatsApp</h3>
+        <p><strong>Your booking request is ready in WhatsApp. Please review your details and press Send to submit your request. PHASER AUTO SERVICES will confirm your appointment.</strong></p>
+        <p>Opening WhatsApp does not send the message — you must press <strong>Send</strong> in WhatsApp. Your booking is only confirmed once the workshop replies.</p>
+        <details class="booking-result__preview">
+          <summary>View your booking message</summary>
+          <pre id="booking-preview"></pre>
+        </details>
+        <div class="btn-row">
+          <a class="btn btn--whatsapp btn--sm" id="booking-fallback" href="{{site.whatsappUrl}}" target="_blank" rel="noopener noreferrer">{{icon:whatsapp}} WhatsApp didn’t open? Open it again</a>
+          <button type="button" class="btn btn--ghost btn--sm" id="booking-copy">{{icon:copy}} Copy message</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="booking-reset">Start a new booking</button>
+        </div>
+        <p class="hint" id="booking-copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <aside class="booking-aside" aria-label="Booking information">
+      <div class="aside-card">
+        <h2>{{icon:info}} How it works</h2>
+        <ol>
+          <li>Complete the form with your details, vehicle and preferred date and time.</li>
+          <li>Press <strong>Send booking via WhatsApp</strong>. WhatsApp opens with your message ready.</li>
+          <li>Check the message and press <strong>Send</strong> in WhatsApp.</li>
+          <li>PHASER AUTO SERVICES will reply to confirm your appointment or suggest another time.</li>
+        </ol>
+      </div>
+      <div class="aside-card">
+        <h2>{{icon:phone}} Prefer to call?</h2>
+        <p>Speak to us directly on <a href="{{site.phoneHref}}">{{site.phoneDisplay}}</a>.</p>
+        <a class="btn btn--ghost btn--sm btn--block" href="{{site.phoneHref}}">{{icon:phone}} Call {{site.phoneDisplay}}</a>
+      </div>
+      <div class="aside-card">
+        <h2>{{icon:info}} Good to know</h2>
+        <ul class="checklist">
+          <li>{{icon:check}}<span>Works on Android, iPhone and desktop (WhatsApp Web or the WhatsApp desktop app).</span></li>
+          <li>{{icon:check}}<span>This is a booking <em>request</em> — there is no live calendar, and bookings are not stored on this website.</span></li>
+          <li>{{icon:check}}<span>You need WhatsApp to send the request. No WhatsApp? Please call us instead.</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
