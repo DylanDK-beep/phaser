@@ -20,7 +20,7 @@ import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promi
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderIcon } from '../src/data/icons.mjs';
-import { headersFile, htaccessFile } from './security-headers.mjs';
+import { CSP, headersFile, htaccessFile } from './security-headers.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(root, 'src');
@@ -44,7 +44,7 @@ function resolveSiteUrl() {
     try {
       const u = new URL(c);
       if (!/^https?:$/.test(u.protocol)) continue;
-      return u.origin;
+      return u.origin + u.pathname.replace(/\/+$/, ''); // keeps a sub-path, e.g. GitHub Pages /phaser
     } catch {
       /* ignore invalid */
     }
@@ -52,6 +52,17 @@ function resolveSiteUrl() {
   return '';
 }
 const SITE_URL = resolveSiteUrl();
+// Sub-folder the site is served from (e.g. "/phaser" on GitHub Pages); "" at a domain root.
+const BASE_PATH = (process.env.BASE_PATH ?? (SITE_URL ? new URL(SITE_URL).pathname : '')).replace(/\/+$/, '');
+if (BASE_PATH && !/^\/[\w.-]+(\/[\w.-]+)*$/.test(BASE_PATH)) throw new Error(`Invalid BASE_PATH: ${BASE_PATH}`);
+
+/** Prefix root-relative URLs ("/x") in href/src/srcset with BASE_PATH. */
+function withBase(html) {
+  if (!BASE_PATH) return html;
+  return html
+    .replace(/(\s(?:href|src)=")\/(?!\/)/g, `$1${BASE_PATH}/`)
+    .replace(/(\ssrcset=")([^"]*)"/g, (_, a, v) => `${a}${v.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE_PATH}/`)}"`);
+}
 if (!SITE_URL) {
   console.warn(
     '\n⚠  SITE_URL is not set. Canonical URLs, absolute Open Graph URLs and sitemap.xml are omitted.\n' +
@@ -72,6 +83,9 @@ Object.assign(site, {
   mapsEmbedUrl: `https://www.google.com/maps?q=${enc(site.mapsQuery)}&output=embed`,
   addressOneLine: `${a.street}, ${a.area}, ${a.city}, ${a.country}`,
   year: String(new Date().getFullYear()),
+  // CSP for a <meta> tag (hosts that cannot send headers, e.g. GitHub Pages). frame-ancestors is
+  // ignored in <meta>, and upgrade-insecure-requests would break plain-HTTP local previews.
+  cspMeta: CSP.split('; ').filter((d) => !/^(frame-ancestors|upgrade-insecure-requests)/.test(d)).join('; '),
   url: SITE_URL,
 });
 
@@ -296,6 +310,7 @@ for (const file of pageFiles) {
   page.content = raw.slice(m[0].length);
   let html = await render(layout.replace('{{content}}', page.content), page);
   if (!SITE_URL) html = html.replace(/\s*<link rel="canonical" href="">|\s*<meta property="og:url" content="">/g, '');
+  html = withBase(html);
   const rel = relative(join(SRC, 'pages'), file);
   const outFile = join(OUT, rel);
   await mkdir(dirname(outFile), { recursive: true });
@@ -369,7 +384,11 @@ for (const { outFile, page } of built) {
       problems.push(`${page.path}: placeholder link "#"`);
       continue;
     }
-    const [pathPart, hash] = ref.split('#');
+    if (BASE_PATH && ref.startsWith('/') && !ref.startsWith(BASE_PATH + '/')) {
+      problems.push(`${page.path}: link outside base path → ${ref}`);
+      continue;
+    }
+    const [pathPart, hash] = (BASE_PATH ? ref.replace(BASE_PATH, '') : ref).split('#');
     const clean = pathPart.split('?')[0];
     let target = outFile;
     if (clean) {
@@ -386,4 +405,4 @@ if (problems.length) {
   console.error('Build checks failed:\n  ' + problems.join('\n  '));
   process.exit(1);
 }
-console.log(`✓ Built ${built.length} pages into dist/${SITE_URL ? ` for ${SITE_URL}` : ''}`);
+console.log(`✓ Built ${built.length} pages into dist/${SITE_URL ? ` for ${SITE_URL}` : ''}${BASE_PATH ? ` (base path ${BASE_PATH})` : ''}`);

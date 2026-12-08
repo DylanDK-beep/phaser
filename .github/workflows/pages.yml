@@ -1,0 +1,50 @@
+# Builds the site and publishes it to GitHub Pages on every push to the default branch.
+# Note: GitHub Pages cannot send custom HTTP security headers; the build adds a
+# Content-Security-Policy <meta> tag instead. For full headers use Netlify,
+# Cloudflare Pages, Vercel or Apache (see README → Deployment).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, claude/phaser-auto-services-website-agjpwh]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+        env:
+          # Override with a repository variable SITE_URL once a custom domain is set up.
+          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

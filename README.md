@@ -123,7 +123,7 @@ Only use photos you own or are licensed to use, and do not use stock photos in a
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `SITE_URL` | Recommended for production | Live site origin, e.g. `https://www.your-domain.co.za`. Used for canonical URLs, absolute Open Graph URLs, JSON-LD `url`/`logo`, and `sitemap.xml`. Netlify's `URL` and Vercel's `VERCEL_PROJECT_PRODUCTION_URL` are detected automatically. Without it, those tags and the sitemap are left out (the build prints a warning). |
+| `SITE_URL` | Recommended for production | Live site URL, e.g. `https://www.your-domain.co.za` (a sub-path such as `https://user.github.io/phaser` is supported; links are prefixed automatically). Used for canonical URLs, absolute Open Graph URLs, JSON-LD `url`/`logo`, and `sitemap.xml`. Netlify's `URL` and Vercel's `VERCEL_PROJECT_PRODUCTION_URL` are detected automatically. Without it, those tags and the sitemap are left out (the build prints a warning). |
 
 The site has **no secrets, API keys or tokens**. See `.env.example`. Never commit `.env` files.
 
@@ -137,7 +137,7 @@ Build command: `npm run build` · Output directory: `dist` · Node 20+.
 | **Cloudflare Pages** | Build `npm run build`, output `dist`. `dist/_headers` is applied automatically. Set `SITE_URL`. |
 | **Vercel** | `vercel.json` is included, with headers kept in sync by a test. Set `SITE_URL` for a custom domain. |
 | **Apache / cPanel** (common in SA) | Run `SITE_URL=https://www.your-domain.co.za npm run build` locally and upload the **contents** of `dist/` (including `.htaccess`) to `public_html`. The `.htaccess` file forces HTTPS and sets the security headers (needs `mod_headers` and `mod_rewrite`). |
-| **GitHub Pages** | Works, but cannot send custom HTTP headers (CSP, HSTS, etc.). Use one of the hosts above for full security headers. |
+| **GitHub Pages** (currently used) | `.github/workflows/pages.yml` builds, tests and deploys on every push. Live at `https://dylandk-beep.github.io/phaser/`. Sub-folder paths are handled automatically. GitHub Pages cannot send custom HTTP headers, so a Content-Security-Policy `<meta>` tag is used instead, and `X-Frame-Options`, `Permissions-Policy` etc. are not applied. For a custom domain, add a repository variable `SITE_URL` (Settings → Secrets and variables → Actions → Variables) and set the domain under Settings → Pages. For the full set of headers, use one of the hosts above. |
 
 After deploying:
 1. Enable HTTPS (free certificates on all hosts above) and point the domain at the host.
